@@ -18,10 +18,6 @@ export class Player {
             return
         }
         
-        if(!tileCoords[hasMoved]){
-            this.game.map.coordinateGenerator(newMap = true)
-
-        }
         context.drawImage(this.sprite, tileCoords[hasMoved].x, tileCoords[hasMoved].y, 150, 150)
     }
 

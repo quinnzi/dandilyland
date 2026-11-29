@@ -9,7 +9,7 @@ let tilesT = [ // for now theres two cause i lit have one day left & need to lea
     {type: "kill"}, 
     {type: "blank"}
 ]
-
+let currentTileSet = 1
 let tileT = document.getElementById("default")
 
     let tileColor = "rgb(11, 117, 20)"
@@ -75,10 +75,9 @@ chooseTile(){
 
 
 coordinateGenerator(newMap){
-   
    const maxHeight = this.game.height - 150 //THIS IS THE M A X HEIGHT ughh why is y inverseeeedddd okay so every value after has to be below this but not zero, gots it????
-    const maxWidth = this.game.width - 250
-
+   const maxWidth = this.game.width - 250
+   let oy
     if(!tilesPrinted){ // to get the tile all of the other tiles positions'll be based on :D
 
         const x = Math.round(Math.random()) * (maxWidth + 1)
@@ -89,15 +88,26 @@ coordinateGenerator(newMap){
 
 }
 
-if(tilesPrinted || newMap === true){
+if(tilesPrinted){
    
       const offsetY = Math.round(Math.random() * 10)  + 150// the offset is below the height of the tile to align every tile roughly in a line. ..I hope
       const offsetX = Math.round(Math.random() * 100) + 100 //thing to add to 500
 
-      const ox = tileCoords[tileCoords.length - 1].x // values new values are based on 
-      const oy = tileCoords[tileCoords.length - 1].y
+      let ox = tileCoords[tileCoords.length - 1].x // values new values are based on 
+      if(newMap){
+      oy = maxHeight
 
-      const nx = ox + offsetX // new values to make
+      console.log("new map")
+      }
+      else{
+              oy = tileCoords[tileCoords.length - 1].y
+              console.log("not a new map")
+      }
+ let nx = ox + offsetX
+     if (ox > maxWidth){
+       nx = ox - offsetX
+     }
+      // new values to make
 
       const ny = oy - offsetY
      
@@ -180,7 +190,7 @@ drawTiles(context){
     this.coordinateGenerator(false)
 }
     for (let i = 0; i <= tileCoords.length - 1; i++){
-    this.coordinateGenerator(false)
+
     const dx = tileCoords[i].x 
     const dy = tileCoords[i].y
         switch (tileCoords[i].type) {

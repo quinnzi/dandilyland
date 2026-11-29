@@ -9,7 +9,8 @@ export const state = {
     smarts: 0,
     rolling: false,
     tileType: "null",
-    stalling: false
+    stalling: false,
+    phase: 1
 }
 
 
