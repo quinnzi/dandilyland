@@ -22,8 +22,8 @@
     top: 0; 
     z-index: 100000; 
     background-image: url(blurry-gradient-haikei\ \(3\).svg); background-repeat: no-repeat; background-size: cover;">
-           <img src="player.png" style="position: absolute; right: -5rem; height: 55vh; bottom: -5rem; z-index: 999;" >
-    <img src="fairy.png" style="position: absolute; left: -5rem; height: 65vh; bottom: -7rem; z-index: 999;">
+           <img src="player.png" style="position: absolute; right: -5rem; height: 55vh; bottom: -5rem; z-index: 999;" id="pp">
+    <img src="fairy.png" style="position: absolute; left: -5rem; height: 65vh; bottom: -7rem; z-index: 999;" id="fp">
     <img src="dprite bbb (1).gif" style="height: 80vh;">
     <section id="dialogue">
 
@@ -41,17 +41,24 @@
 
 
 <script>
-let speaker = 1
+let speaker = 0
+
+window.addEventListener("keydown", (ev)=>{
+    if(ev.code === "KeyE"){
+        dialogue(speaker)
+        speaker++
+    }
+})
 const dia = [
     {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
     {SinSin: "Dandy...dandy what? Where am I? Why is the sky pink and blue? How are you flying?"},
     {Fairy: "So many questions! As I said you're in Dandilyland. It is a living forest that changes as it wishes. Fairies such as myself exist here, as well as other unfriendly creatures."},
-    {SinSin: "Unfriendly cretures? Ldddike what"},
+    {SinSin: "Unfriendly cretures? Like what"},
     {Fairy: "You'll never have to find out if the forest decides it loves you! Here, let me give you a tour"},
     {C: 1},
-    {SinSin: ""},y
-    {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
-    {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
+    {SinSin: "What is this?"},
+    {Fairy: "It's the path the forest has set out for you!"},
+    {Fairy: "Yo"},
     {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
     {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
     {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
@@ -60,6 +67,29 @@ const dia = [
 ]
 
 
+    function dialogue(index){
+    if(index >= dia.length){
+        return
+    }
+    if(dia[index].Fairy){
+        document.getElementById("text").textContent = dia[index].Fairy
+        document.getElementById("title").textContent = "Fairy"
+        document.getElementById("fp").style.display = "block"
+        document.getElementById("pp").style.display = "none"
+        return
+    }
+    if(dia[index].SinSin){
+        document.getElementById("text").textContent = dia[index].SinSin
+        document.getElementById("title").textContent = "SinSin"
+        document.getElementById("pp").style.display = "block"
+        document.getElementById("fp").style.display = "none"
+        return
+    }
+    if(dia[index].C){
+        window.location.href = "index.html"
+        return
+    }
+    }
 
 
     function eyeOpen(){

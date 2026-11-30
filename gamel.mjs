@@ -71,7 +71,7 @@ window.addEventListener('load', function(){
         
     
         }
-
+    
         draw(context){
         this.map.draw(context) // draws the map & tiles n stuff
         this.player.draw(context) // draws the player sprite :D
