@@ -18,7 +18,7 @@ export class Player {
             return
         }
         
-        context.drawImage(this.sprite, tileCoords[hasMoved].x, tileCoords[hasMoved].y, 150, 150)
+        context.drawImage(this.sprite, tileCoords[playerMoved].x, tileCoords[playerMoved].y, 150, 150)
     }
 
     update(context){
