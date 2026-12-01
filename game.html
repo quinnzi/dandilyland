@@ -10,126 +10,72 @@
 <link href="https://fonts.googleapis.com/css2?family=Butterfly+Kids&family=Cherry+Bomb+One&family=Chewy&family=Jersey+15&family=Libertinus+Keyboard&family=Rubik:ital,wght@0,300..900;1,300..900&family=VT323&display=swap" rel="stylesheet">
 </head>
 <body style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-    
-    <section style="width: 100%; 
-    height: 100vh; 
-    font-family: 'Cherry Bomb One'; 
-    display: flex; 
-    flex-direction: column; 
-    align-items: center; 
-    justify-content: center; 
-    position: absolute; 
-    top: 0; 
-    z-index: 100000; 
-    background-image: url(blurry-gradient-haikei\ \(3\).svg); background-repeat: no-repeat; background-size: cover;">
-           <img src="player.png" style="position: absolute; right: -5rem; height: 55vh; bottom: -5rem; z-index: 999;" id="pp">
-    <img src="fairy.png" style="position: absolute; left: -5rem; height: 65vh; bottom: -7rem; z-index: 999;" id="fp">
-    <img src="dprite bbb (1).gif" style="height: 80vh;">
-    <section id="dialogue">
-
-        <h2 id="title">Sinsin</h2> 
-
-
-    
-     <p id="text">What? Dandy Where?</p>
-     <button style="margin-left: 30rem; font-size: 1.2rem; padding-top: 0; margin-top: .8rem; color: rgba(0, 20, 75, 0.733); align-self: center;">(Press me to Continue!!)</button>
+       <section id="game-start-screen">
+        <h1 style="font-size: 10rem; color: #ff00bf; margin-bottom: 2rem;">Dandilyland</h1>
+        <button onclick="start()" style="font-size: 3rem; padding: 1.5rem; background-color: rgb(245, 239, 247); border: #00f7ffb9 5px groove; border-radius: 20px 30px 18px; width: 20%; font-family: 'Cherry Bomb One'; color: #00f7ffb9 ; margin-bottom: 2rem;">Play</button>
+        <img src="dprite bbb (1).gif" id="fairy">
     </section>
-<section id="upperEyelid"></section>
-<section id="lowerEyelid"></section>
-</section>
-  
+   
+    <canvas style="max-height: 100vh; width: 100%; background-color: rgb(255, 208, 237); " id="canvas1">
+         <img id="player" src="player.png">
+         <img id="b1" src="b1.svg" class="assets">
+         <img id="b2" src="second.jpg" class="assets">
+         <img id="b3" src="third.jpg" class="assets">
+         <img id="b4" src="fourth.jpg" class="assets">
+         <img id="b5" src="last.jpg" class="assets">
+    </canvas>
+      
+    <section style="width: 25%; position: absolute; bottom: 0rem; height: 10vh; right: 0;
+     background-color: rgb(236, 195, 142);  border: 6px groove #110a06; 
+     padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+       
+        <div style="display: column;  justify-content: center; height: 13vh; margin-right: 1rem;">
+            <img src="upMove.png" style="height:60%" id="up">
+            <img src="downMove.png" style="height: 50%;" id="down">
+        </div>
+         <img src="dd.png" style="height: inherit;" id="diceButton">
+        <img src="mapCon.png" style="height: 13vh; margin: 0;">
+        <img src="docs.png" style="height: 13vh;" onclick="openDocs()">
+    </section>
+
+  <section id="dCon">
+     <img id="d1" src="d1.png" class="dice">
+       <img id="d2" src="d2.png" class="dice">
+       <img id="d3" src="d3.png" class="dice">
+        <img id="d4" src="d4.png" class="dice">
+        <img id="d5" src="d5.png" class="dice">
+        <img id="d6" src="d6.png" class="dice">
+        <p id="tell" style="color: whitesmoke; font-size: 2.5vw; text-align: center;"> </p> 
+    </section>
+<iframe src="docs.html" frameborder="0" style="width: 30%; height: 50vh; position: absolute; bottom: 10rem; right: 0; border-radius: 40%; border: #9827da dashed 4px;" id="docs"></iframe>
+    <div id="prompt">
+        <h2 id="message">Go back 4 steps!!</h2>
+    </div>
 
 
-<script>
-let speaker = 0
+        <img id="default" src="default.png" class="assets">
+        <img id="quest" src="quest.png" class="assets">
+        <img id="death" src="death.png" class="assets">
+        <img id="basic" src="basic.png" class="assets">
+ <img id="bushes" src="bushes.png" class="assets">
+</body>
 
-window.addEventListener("keydown", (ev)=>{
-    if(ev.code === "KeyE"){
-        dialogue(speaker)
-        speaker++
+
+
+<script> 
+let uod = 1
+function start() {
+    document.getElementById("game-start-screen").style.display = "none"
+ }
+  function openDocs() {
+    if(uod === 1)
+    {document.getElementById("docs").style.display = "block"
+        uod--
     }
-})
-const dia = [
-    {Fairy: "Hi there! It looks like you've stumbled into Dandilyland. Would you like a bit of help, human?"},
-    {SinSin: "Dandy...dandy what? Where am I? Why is the sky pink and blue? How are you flying?"},
-    {Fairy: "So many questions! As I said you're in Dandilyland. It is a living forest that changes as it wishes. Fairies such as myself exist here, as well as other unfriendly creatures."},
-    {SinSin: "Unfriendly cretures? Like what"},
-    {Fairy: "You'll never have to find out if the forest decides it loves you! Here, let me give you a tour"},
-    {C: 1},
-    {SinSin: "What is this?"},
-    {Fairy: "It's the path the forest has set out for you!"},
-    {Fairy: "There are many little quirks to the world that you'll be made aware of, but let's introduce you to your whipplenic first!"},
-    {SinSin: "My whipple what...?"},
-    {Fairy: "It's basically like a phone for fairies."},
-    {Fairy: "Wait, where is my phone?"},
-    {Fairy: "Irrelevant! The whipplenic tells you what actions to take when you land on a certain tile, and lets you see how the forest has been tormenting you. You can also use it to call me, so I can give you this tutorial again!."},
-    {SinSin: "You said there were certain tiles. What kind are there exactly?"},
-    {Fairy: "Good question! There are death tiles, which causes a undandier to harm you by biting or eating you. You can typically surved getting harmed 3 times, but it depends on the creature."},
-    {Fairy: "There are skill tiles, which require you to answer a question correctly. If you answer incorrectly, you get a small penalty and lose LUCK"},
-    {Fairy: "Lastly, there are basic tiles, which are just tiles that tell you to go back or forward."},
-    {Fairy: "Got all of that?"},
-    {SinSin: "Yeah I get it, but..."},
-    {SinSin: "Why the hell am I here?"},
-    {Fairy: "Your car ran off the road and into the Dandilyland Valley. I found you before the undandiers did and now you're here! In the mostly safe part?"},
-    {SinSin: "And when can I go home?"},
-    {Fairy: "Your car is 100 tiles away, at the end of the forest! When you get there, you're done!"},
-    {Fairy: "You can press the map-icon to see how far you are from your car."},
-    {Fairy: "With that, I bid you adew. I believe in you! You can call me anytime using your whipplenic."},
-    {Fairy: "Good luck!"},
-    {C: 2},
-]
-
-
-    function dialogue(index){
-    if(index >= dia.length){
-        return
+    else {
+    document.getElementById("docs").style.display = "none"
+    uod++
     }
-    if(dia[index].Fairy){
-        document.getElementById("text").textContent = dia[index].Fairy
-        document.getElementById("title").textContent = "Fairy"
-        document.getElementById("fp").style.display = "block"
-        document.getElementById("pp").style.display = "none"
-        return
-    }
-    if(dia[index].SinSin){
-        document.getElementById("text").textContent = dia[index].SinSin
-        document.getElementById("title").textContent = "SinSin"
-        document.getElementById("pp").style.display = "block"
-        document.getElementById("fp").style.display = "none"
-        return
-    }
-    if(dia[index].C){
-        window.location.href = "index.html"
-        return
-    }
-    }
-
-
-    function eyeOpen(){
-        let eyeOpenness = 0
-        let oh = 50
-        let squint = 0
-
-        const em = setInterval(() => {
-            if (oh - eyeOpenness === 0){
-
-                clearInterval(em)
-                 document.getElementById("dialogue").style.display = "block"
-            }
-
-            eyeOpenness += 5
-            document.getElementById("upperEyelid").style.height = oh - eyeOpenness + "vh"
-            document.getElementById("lowerEyelid").style.height = oh - eyeOpenness + "vh"
-
-            if (oh - eyeOpenness === 30 && squint < 2){
-            document.getElementById("upperEyelid").style.height = oh + eyeOpenness - 32 + "vh"
-            document.getElementById("lowerEyelid").style.height = oh + eyeOpenness - 32 + "vh"
-            squint++
-            }
-
-           
-        }, 400);
-    }
-eyeOpen()
-</script>
+ }</script>
+<script src="gamel.mjs" type="module"></script>
 </html>
