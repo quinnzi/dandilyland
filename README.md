@@ -2,6 +2,10 @@
 <h1>How to use this??</h2>
 So, it's currently in its bare bones stage, so all you can do reliably is click on the dice icon and while the dice is rolling click the screen to get a number you can move. It is way way glitchy rn, so don't expect much. Try it here! https://dandilyland.quinnzneedles.workers.dev/
 <br>
+
+<img width="1567" height="758" alt="image" src="https://github.com/user-attachments/assets/86cc3919-8af4-4945-bd57-9788576d0b83" />
+<img width="1511" height="745" alt="image" src="https://github.com/user-attachments/assets/22f08813-1a5f-465c-ac46-fbf1cd734dca" />
+
 <h1>Why did you make this??</h1>
 <p>I've been fantasizing about this for a long while. Mostly the kill-tiles part where the player can get eaten by a bear, but I never felt ready because my art skills are nonexistent. 
   However, I decided to just start anyway because the idea was fun to me so screw visuals right? I made this in HTML canvas, it's my second game in canvas and though it was torture like the last one, I made a genuine effort to structure it well. I definitely overscoped, but I wanted this game to be so many things.</p>
