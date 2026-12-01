@@ -5,9 +5,17 @@ So, it's currently in its bare bones stage, so all you can do reliably is click 
 <h1>Why did you make this??</h1>
 <p>I've been fantasizing about this for a long while. Mostly the kill-tiles part where the player can get eaten by a bear, but I never felt ready because my art skills are nonexistent. 
   However, I decided to just start anyway because the idea was fun to me so screw visuals right? I made this in HTML canvas, it's my second game in canvas and though it was torture like the last one, I made a genuine effort to structure it well. I definitely overscoped, but I wanted this game to be so many things.</p>
-
+<h1>How I made this</h1>
+<p>I've tried my hardest to be more organized, so I separated the various functions into different mjs files:
+- Map.mjs deals with the drawing of the tiles and which tiles are drawn. The tiles drawn are completely random and the code ensures they are drawn somewhat in a line, but not a perfect line.
+  Player.mjs deals with the drawing of the player
+  Input.mjs tracks what keys the player pressed
+  Game.mjs deals with the actual making of the game
+  MathMan.mjs isn't heavily used right now but is meant to keep track of stats like "luck" that will be implemented in the future.
+  
+</p>
 <h1>Controls</h1>
-Use the up arrow key to move. That's it rn
+Use the up icons on the right sidebar to move.
 <br>
 <br>
 To read about the game you can refer to the very unfinished and currently inaccurate docs.html file in the pages folder of this repo :D. 
